@@ -49,7 +49,8 @@ jest.mock('@hcengineering/server-client', () => ({
 }))
 jest.mock('@hcengineering/server-token', () => ({
   __esModule: true,
-  default: { metadata: { Secret: 'test:secret', Service: 'test:service' } }
+  default: { metadata: { Secret: 'test:secret', Service: 'test:service' } },
+  requireTokenSecret: (secret: string) => secret
 }))
 jest.mock('@hcengineering/pod-rating', () => ({}))
 jest.mock('@faker-js/faker', () => ({}))
